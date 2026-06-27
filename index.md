@@ -64,7 +64,7 @@ layout: default
 <h2>2. 보유 및 이용 기간</h2>
 <ul>
   <li><strong>회원:</strong> 탈퇴 시까지 보유 후 즉시 파기</li>
-  <li><strong>비회원 (게스트):</strong> 앱 삭제 시 접근 불가 (비활성 익명 계정의 데이터는 일정 기간 후 삭제될 수 있습니다)</li>
+  <li><strong>비회원 (게스트):</strong> 앱 삭제 시 로컬 접근 불가. 마지막 이용일로부터 180일 후 서버 데이터 자동 삭제 </li>
   <li><strong>활동 로그:</strong> 30일 보관 후 자동 삭제</li>
 </ul>
 </div>
