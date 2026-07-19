@@ -104,8 +104,16 @@ layout: default
       <td>토큰 갱신 또는 삭제 시까지</td>
       <td>미국</td>
     </tr>
+    <tr>
+      <td>Functional Software, Inc. (Sentry)</td>
+      <td>앱 오류 및 성능 진단</td>
+      <td>오류 내용(스택 트레이스), 앱 버전, 기기 모델, OS 버전</td>
+      <td>Sentry 보존 정책에 따름</td>
+      <td>미국</td>
+    </tr>
   </tbody>
 </table>
+<p class="note">오류 진단에는 계정 식별자(UUID)나 이메일을 전송하지 않습니다.</p>
 <p class="note">정보주체는 국외 이전에 대해 동의를 거부할 수 있으며, 거부 시 푸시 알림 및 클라우드 동기화 기능을 이용할 수 없습니다.</p>
 </div>
 
