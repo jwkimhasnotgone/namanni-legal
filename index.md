@@ -26,7 +26,7 @@ layout: default
 <div class="policy-header">
   <h1>개인정보 처리방침</h1>
   <p>남았니 (Namanni)</p>
-  <p class="date">시행일: 2026년 3월 7일</p>
+  <p class="date">시행일: 2026년 3월 7일 · 최종 개정: 2026년 7월 25일</p>
 </div>
 
 <div class="section">
@@ -37,9 +37,14 @@ layout: default
   </thead>
   <tbody>
     <tr>
-      <td>기기 식별자 (FCM 토큰)</td>
+      <td>기기 식별자 (FCM 토큰, 앱이 생성한 기기 UUID)</td>
       <td><span class="badge badge-required">필수</span></td>
-      <td>푸시 알림 발송</td>
+      <td>푸시 알림 발송, 기기 중복 로그인 방지</td>
+    </tr>
+    <tr>
+      <td>등록한 생필품 이름 (직접 입력)</td>
+      <td><span class="badge badge-required">필수</span></td>
+      <td>재고 관리, 알림 내용 구성</td>
     </tr>
     <tr>
       <td>사용자 식별자 (UUID)</td>
@@ -52,9 +57,24 @@ layout: default
       <td>계정 복원, 로그인</td>
     </tr>
     <tr>
-      <td>앱 사용 데이터 (응답 패턴)</td>
+      <td>앱 사용 데이터 (응답 패턴, 화면 이용 기록)</td>
       <td><span class="badge badge-required">필수</span></td>
       <td>소진 시점 예측, 서비스 개인화</td>
+    </tr>
+    <tr>
+      <td>알림 설정 (알림 시간대, 방해금지 시간)</td>
+      <td><span class="badge badge-required">필수</span></td>
+      <td>알림 발송 시각 결정</td>
+    </tr>
+    <tr>
+      <td>기기·앱 정보 (제조사, OS 버전, 앱 버전)</td>
+      <td><span class="badge badge-required">필수</span></td>
+      <td>알림 도달 진단, 오류 대응</td>
+    </tr>
+    <tr>
+      <td>오류 및 진단 기록</td>
+      <td><span class="badge badge-required">필수</span></td>
+      <td>장애 대응, 서비스 품질 개선</td>
     </tr>
   </tbody>
 </table>
@@ -93,14 +113,14 @@ layout: default
     <tr>
       <td>Supabase Inc.</td>
       <td>데이터베이스 호스팅</td>
-      <td>UUID, 이메일, 응답 데이터</td>
+      <td>UUID, 이메일, 생필품 이름, 응답 데이터, 기기 식별자, 기기·앱 정보, 진단 기록</td>
       <td>회원 탈퇴 또는 데이터 삭제 시까지</td>
       <td>미국</td>
     </tr>
     <tr>
       <td>Google LLC (Firebase)</td>
       <td>푸시 알림 전송</td>
-      <td>FCM 토큰</td>
+      <td>FCM 토큰, 알림 내용(등록한 생필품 이름 포함), 알림 응답용 인증 토큰</td>
       <td>토큰 갱신 또는 삭제 시까지</td>
       <td>미국</td>
     </tr>
@@ -111,9 +131,16 @@ layout: default
       <td>Sentry 보존 정책에 따름</td>
       <td>미국</td>
     </tr>
+    <tr>
+      <td>Apple Inc. (APNs)</td>
+      <td>푸시 알림 전달 (iOS 기기)</td>
+      <td>기기 푸시 토큰, 알림 내용(등록한 생필품 이름 포함)</td>
+      <td>전달 완료 시까지</td>
+      <td>미국</td>
+    </tr>
   </tbody>
 </table>
-<p class="note">오류 진단에는 계정 식별자(UUID)나 이메일을 전송하지 않습니다.</p>
+<p class="note">오류 진단 시 앱이 계정 식별자(UUID)나 이메일을 함께 전송하지는 않습니다. 다만 Sentry는 오류 집계를 위해 자체 설치 식별자를 부여하며, 오류 메시지 본문에 관련 정보가 포함될 수 있습니다.</p>
 <p class="note">정보주체는 국외 이전에 대해 동의를 거부할 수 있으며, 거부 시 푸시 알림 및 클라우드 동기화 기능을 이용할 수 없습니다.</p>
 </div>
 
@@ -121,13 +148,24 @@ layout: default
 <h2>6. 정보주체의 권리 및 행사 방법</h2>
 <ul>
   <li>앱 설정 → <strong>"내 데이터 내보내기"</strong>로 수집된 데이터를 JSON 형식으로 다운로드할 수 있습니다.</li>
-  <li>앱 설정 → <strong>"데이터 삭제"</strong> 또는 <strong>"회원 탈퇴"</strong>로 모든 데이터를 즉시 삭제할 수 있습니다.</li>
+  <li>앱 설정 → <strong>"데이터 삭제"</strong> 또는 <strong>"회원 탈퇴"</strong>로 계정과 저장된 데이터(등록한 생필품, 응답 기록, 알림 설정, 계정 정보)를 즉시 삭제할 수 있습니다.</li>
   <li>문의: <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a></li>
 </ul>
+<p class="note">푸시 발송 사업자(Google·Apple)가 보유하는 기기 토큰과 오류 진단 사업자(Sentry)의 오류 기록은 각 사업자의 보존 정책에 따라 별도로 만료·삭제됩니다.</p>
 </div>
 
 <div class="section">
-<h2>7. 개인정보 보호 책임자</h2>
+<h2>7. 계정 및 데이터 삭제 요청</h2>
+<p>앱을 설치하지 않은 상태에서도 아래 방법으로 삭제를 요청할 수 있습니다.</p>
+<ul>
+  <li><strong>앱에서 직접 삭제:</strong> 앱 설정 → "데이터 삭제" 또는 "회원 탈퇴" (즉시 처리)</li>
+  <li><strong>이메일로 요청:</strong> <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a>으로 가입 시 사용한 이메일 주소를 알려주시면 본인 확인 후 처리합니다.</li>
+</ul>
+<p class="note">삭제되는 데이터: 계정 정보(이메일·식별자), 등록한 생필품, 응답 기록, 알림 설정, 기기 식별자, 활동 로그. 처리 기간: 요청 접수 후 30일 이내(앱 내 삭제는 즉시).</p>
+</div>
+
+<div class="section">
+<h2>8. 개인정보 보호 책임자</h2>
 <div class="contact-box">
   <p><strong>이름:</strong> 김재웅</p>
   <p><strong>이메일:</strong> <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a></p>
@@ -135,6 +173,6 @@ layout: default
 </div>
 
 <div class="section">
-<h2>8. 개인정보 처리방침 변경</h2>
+<h2>9. 개인정보 처리방침 변경</h2>
 <p>이 방침은 시행일로부터 적용됩니다. 법령이나 서비스 변경에 따라 내용이 수정될 경우, 변경 사항을 앱 내 공지를 통해 시행 7일 전에 고지합니다.</p>
 </div>
