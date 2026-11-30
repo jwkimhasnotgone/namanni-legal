@@ -26,7 +26,8 @@ layout: default
 <div class="policy-header">
   <h1>Privacy Policy</h1>
   <p>남았니 (Namanni)</p>
-  <p class="date">Effective: March 7, 2026 · Last revised: August 18, 2026</p>
+  <p class="date">Effective: December 21, 2026 · Last revised: November 30, 2026</p>
+  <p class="note">This revision applies from December 21, 2026. Until then, the <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/en/index.md">previous policy (revised August 18, 2026)</a> applies. Main changes: added processors for cross-border transfer (Anthropic, GitHub), stated the backup retention period, listed access records.</p>
   <p class="note"><a href="../">한국어 (Korean original)</a> — in case of any discrepancy, the Korean version prevails.</p>
 </div>
 
@@ -73,6 +74,11 @@ layout: default
       <td>Diagnosing notification delivery, responding to errors</td>
     </tr>
     <tr>
+      <td>Access records (IP address, access time, device/browser information)</td>
+      <td><span class="badge badge-required">Required</span> <span class="note">auto-generated</span></td>
+      <td>Keeping you signed in, detecting abnormal (automated) use</td>
+    </tr>
+    <tr>
       <td>Error and diagnostic records</td>
       <td><span class="badge badge-required">Required</span></td>
       <td>Incident response, service quality improvement</td>
@@ -84,9 +90,10 @@ layout: default
 <div class="section">
 <h2>2. Retention and Use Period</h2>
 <ul>
-  <li><strong>Registered accounts:</strong> retained until account deletion, then destroyed immediately</li>
+  <li><strong>Registered accounts:</strong> retained until account deletion, then destroyed immediately (for backup copies, see "Backups" below)</li>
   <li><strong>Guests (no account):</strong> local access is lost when the app is deleted. Server data is automatically deleted 180 days after the last use</li>
   <li><strong>Activity logs:</strong> retained for 30 days, then automatically deleted</li>
+  <li><strong>Backups:</strong> for disaster recovery, the entire server database is backed up in encrypted form once a day, and each backup is kept for at most 14 days before being deleted on rotation. Deleted data, including data of deleted accounts, remains in backups for at most 14 days and is then deleted; in the meantime it is not used for any purpose other than disaster recovery.</li>
 </ul>
 </div>
 
@@ -114,7 +121,7 @@ layout: default
     <tr>
       <td>Supabase Inc.</td>
       <td>Database hosting</td>
-      <td>UUID, email, item names, answer data, device identifiers, device/app info, diagnostic records</td>
+      <td>UUID, email, item names, answer data, device identifiers, device/app info, access records, diagnostic records</td>
       <td>Until account deletion or data deletion</td>
       <td>United States</td>
     </tr>
@@ -139,9 +146,24 @@ layout: default
       <td>Until delivery is complete</td>
       <td>United States</td>
     </tr>
+    <tr>
+      <td>Anthropic, PBC</td>
+      <td>Operations analysis support (AI tools for service operations, statistical analysis, and support for answering inquiries)</td>
+      <td>User identifier (UUID), answer and usage records (including registered item names), access records, inquiry content (including the sender's email address)</td>
+      <td>Per Anthropic's retention policy</td>
+      <td>United States</td>
+    </tr>
+    <tr>
+      <td>GitHub, Inc.</td>
+      <td>Storage of encrypted backups</td>
+      <td>Entire server database (stored only in encrypted form; GitHub cannot read the contents)</td>
+      <td>At most 14 days</td>
+      <td>United States</td>
+    </tr>
   </tbody>
 </table>
 <p class="note">The app does not send your account identifier (UUID) or email together with error diagnostics. However, Sentry assigns its own installation identifier for error aggregation, and related information may appear in error message bodies.</p>
+<p class="note">For operations analysis we use aggregate statistics first; account-level records are handled only when needed to detect abnormal use, respond to incidents, or answer inquiries.</p>
 <p class="note">You may refuse consent to the cross-border transfer; if you refuse, push notifications and cloud sync features will not be available.</p>
 </div>
 
@@ -152,7 +174,7 @@ layout: default
   <li>App Settings → <strong>"Delete data"</strong> or <strong>"Delete account"</strong> immediately deletes your account and stored data (registered items, answer history, notification settings, account information).</li>
   <li>Contact: <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a></li>
 </ul>
-<p class="note">Device tokens held by push providers (Google, Apple) and error records held by the diagnostics provider (Sentry) expire and are deleted separately, according to each provider's retention policy.</p>
+<p class="note">Device tokens held by push providers (Google, Apple) and error records held by the diagnostics provider (Sentry) expire and are deleted separately, according to each provider's retention policy. Data remaining in encrypted backups is deleted after at most 14 days, as described in Section 2.</p>
 </div>
 
 <div class="section">
@@ -162,7 +184,7 @@ layout: default
   <li><strong>Delete in the app:</strong> Settings → "Delete data" or "Delete account" (processed immediately)</li>
   <li><strong>Request by email:</strong> send the email address you signed up with to <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a>; we will process the request after verifying your identity.</li>
 </ul>
-<p class="note">Data deleted: account information (email, identifier), registered items, answer history, notification settings, device identifiers, activity logs. Processing period: within 30 days of receiving the request (in-app deletion is immediate).</p>
+<p class="note">Data deleted: account information (email, identifier), registered items, answer history, notification settings, device identifiers, activity logs. Processing period: within 30 days of receiving the request (in-app deletion is immediate). Copies in encrypted backups are deleted at most 14 days after deletion.</p>
 </div>
 
 <div class="section">

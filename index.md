@@ -26,7 +26,8 @@ layout: default
 <div class="policy-header">
   <h1>개인정보 처리방침</h1>
   <p>남았니 (Namanni)</p>
-  <p class="date">시행일: 2026년 3월 7일 · 최종 개정: 2026년 7월 25일</p>
+  <p class="date">시행일: 2026년 12월 21일 · 최종 개정: 2026년 11월 30일</p>
+  <p class="note">이 개정본은 2026년 12월 21일부터 적용됩니다. 그 전까지는 <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/index.md">이전 방침(2026년 7월 25일 개정본)</a>이 적용됩니다. 주요 변경: 국외 이전 업체 추가(Anthropic·GitHub), 백업 보관 기간 명시, 접속 기록 항목 명시.</p>
 </div>
 
 <div class="section">
@@ -72,6 +73,11 @@ layout: default
       <td>알림 도달 진단, 오류 대응</td>
     </tr>
     <tr>
+      <td>접속 기록 (IP 주소, 접속 일시, 기기·브라우저 정보)</td>
+      <td><span class="badge badge-required">필수</span> <span class="note">자동 생성</span></td>
+      <td>로그인 유지, 비정상 이용(자동화된 접속) 판별</td>
+    </tr>
+    <tr>
       <td>오류 및 진단 기록</td>
       <td><span class="badge badge-required">필수</span></td>
       <td>장애 대응, 서비스 품질 개선</td>
@@ -83,9 +89,10 @@ layout: default
 <div class="section">
 <h2>2. 보유 및 이용 기간</h2>
 <ul>
-  <li><strong>회원:</strong> 탈퇴 시까지 보유 후 즉시 파기</li>
+  <li><strong>회원:</strong> 탈퇴 시까지 보유 후 즉시 파기 (백업본은 아래 '백업' 참조)</li>
   <li><strong>비회원 (게스트):</strong> 앱 삭제 시 로컬 접근 불가. 마지막 이용일로부터 180일 후 서버 데이터 자동 삭제 </li>
   <li><strong>활동 로그:</strong> 30일 보관 후 자동 삭제</li>
+  <li><strong>백업:</strong> 장애 복구를 위해 서버 데이터베이스 전체를 하루 1회 암호화해 백업하며, 백업본은 최대 14일 보관 후 순환 삭제됩니다. 탈퇴·삭제된 데이터도 백업본에는 최대 14일 남은 뒤 삭제되며, 그동안 장애 복구 외의 목적으로 이용하지 않습니다.</li>
 </ul>
 </div>
 
@@ -113,7 +120,7 @@ layout: default
     <tr>
       <td>Supabase Inc.</td>
       <td>데이터베이스 호스팅</td>
-      <td>UUID, 이메일, 생필품 이름, 응답 데이터, 기기 식별자, 기기·앱 정보, 진단 기록</td>
+      <td>UUID, 이메일, 생필품 이름, 응답 데이터, 기기 식별자, 기기·앱 정보, 접속 기록, 진단 기록</td>
       <td>회원 탈퇴 또는 데이터 삭제 시까지</td>
       <td>미국</td>
     </tr>
@@ -138,9 +145,24 @@ layout: default
       <td>전달 완료 시까지</td>
       <td>미국</td>
     </tr>
+    <tr>
+      <td>Anthropic, PBC</td>
+      <td>운영 분석 보조 (AI 도구를 이용한 서비스 운영·통계 분석, 문의 응대 지원)</td>
+      <td>사용자 식별자(UUID), 응답·사용 기록(등록한 생필품 이름 포함), 접속 기록, 문의 내용(보낸 이메일 주소 포함)</td>
+      <td>Anthropic 보존 정책에 따름</td>
+      <td>미국</td>
+    </tr>
+    <tr>
+      <td>GitHub, Inc.</td>
+      <td>암호화된 백업 보관</td>
+      <td>서버 데이터베이스 전체 (암호화된 상태로만 보관되며, GitHub은 내용을 열람할 수 없습니다)</td>
+      <td>최대 14일</td>
+      <td>미국</td>
+    </tr>
   </tbody>
 </table>
 <p class="note">오류 진단 시 앱이 계정 식별자(UUID)나 이메일을 함께 전송하지는 않습니다. 다만 Sentry는 오류 집계를 위해 자체 설치 식별자를 부여하며, 오류 메시지 본문에 관련 정보가 포함될 수 있습니다.</p>
+<p class="note">운영 분석에는 집계 통계를 우선 이용하며, 계정 단위 기록은 비정상 이용 판별·장애 대응·문의 응대에 필요한 경우에만 다룹니다.</p>
 <p class="note">정보주체는 국외 이전에 대해 동의를 거부할 수 있으며, 거부 시 푸시 알림 및 클라우드 동기화 기능을 이용할 수 없습니다.</p>
 </div>
 
@@ -151,7 +173,7 @@ layout: default
   <li>앱 설정 → <strong>"데이터 삭제"</strong> 또는 <strong>"회원 탈퇴"</strong>로 계정과 저장된 데이터(등록한 생필품, 응답 기록, 알림 설정, 계정 정보)를 즉시 삭제할 수 있습니다.</li>
   <li>문의: <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a></li>
 </ul>
-<p class="note">푸시 발송 사업자(Google·Apple)가 보유하는 기기 토큰과 오류 진단 사업자(Sentry)의 오류 기록은 각 사업자의 보존 정책에 따라 별도로 만료·삭제됩니다.</p>
+<p class="note">푸시 발송 사업자(Google·Apple)가 보유하는 기기 토큰과 오류 진단 사업자(Sentry)의 오류 기록은 각 사업자의 보존 정책에 따라 별도로 만료·삭제됩니다. 암호화 백업본에 남은 데이터는 2절에 따라 최대 14일 뒤 삭제됩니다.</p>
 </div>
 
 <div class="section">
@@ -161,7 +183,7 @@ layout: default
   <li><strong>앱에서 직접 삭제:</strong> 앱 설정 → "데이터 삭제" 또는 "회원 탈퇴" (즉시 처리)</li>
   <li><strong>이메일로 요청:</strong> <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a>으로 가입 시 사용한 이메일 주소를 알려주시면 본인 확인 후 처리합니다.</li>
 </ul>
-<p class="note">삭제되는 데이터: 계정 정보(이메일·식별자), 등록한 생필품, 응답 기록, 알림 설정, 기기 식별자, 활동 로그. 처리 기간: 요청 접수 후 30일 이내(앱 내 삭제는 즉시).</p>
+<p class="note">삭제되는 데이터: 계정 정보(이메일·식별자), 등록한 생필품, 응답 기록, 알림 설정, 기기 식별자, 활동 로그. 처리 기간: 요청 접수 후 30일 이내(앱 내 삭제는 즉시). 암호화 백업본에서는 삭제 후 최대 14일 뒤 함께 삭제됩니다.</p>
 </div>
 
 <div class="section">
