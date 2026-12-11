@@ -26,8 +26,8 @@ layout: default
 <div class="policy-header">
   <h1>Privacy Policy</h1>
   <p>남았니 (Namanni)</p>
-  <p class="date">Effective: December 21, 2026 · Last revised: November 30, 2026</p>
-  <p class="note">This revision applies from December 21, 2026. Until then, the <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/en/index.md">previous policy (revised August 18, 2026)</a> applies. Main changes: added processors for cross-border transfer (Anthropic, GitHub), stated the backup retention period, listed access records.</p>
+  <p class="date">Effective: December 12, 2026 · Last revised: December 12, 2026</p>
+  <p class="note">This revision takes effect immediately on its publication date (December 12, 2026), without the 7-day advance notice described in Section 9. Previous versions: <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/en/index.md">revised August 18, 2026</a> (applied until now) · <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/5852959/en/index.md">the revision scheduled for December 21, 2026</a> (included in and taking effect with this revision). Main changes: added the sign-in restore key, added list sharing (Share a list) and who can see shared data, added processors for cross-border transfer (Anthropic, GitHub), stated the backup retention period, listed access records.</p>
   <p class="note"><a href="../">한국어 (Korean original)</a> — in case of any discrepancy, the Korean version prevails.</p>
 </div>
 
@@ -59,6 +59,21 @@ layout: default
       <td>Account recovery, sign-in</td>
     </tr>
     <tr>
+      <td>Sign-in restore key (public key, key ID, creation and last-use time) <span class="note">created automatically on Android when you link an email account</span></td>
+      <td><span class="badge badge-optional">Optional</span> <span class="note">when you link an email</span></td>
+      <td>Automatically restoring your sign-in when you move to a new Android device</td>
+    </tr>
+    <tr>
+      <td>List sharing relationships (user identifiers of the list owner and members, join time) and invitation records (hash of the invitation link, expiry and use time, identifier of the person who used it)</td>
+      <td><span class="badge badge-optional">Optional</span> <span class="note">when you share a list</span></td>
+      <td>Viewing and answering the inviter's list together</td>
+    </tr>
+    <tr>
+      <td>Responder on a shared list (for each answer, the user identifier of the member who answered)</td>
+      <td><span class="badge badge-optional">Optional</span> <span class="note">when you share a list</span></td>
+      <td>Telling who answered, the list owner's data export</td>
+    </tr>
+    <tr>
       <td>App usage data (answer patterns, screen usage records)</td>
       <td><span class="badge badge-required">Required</span></td>
       <td>Predicting when items run out, personalizing the service</td>
@@ -85,13 +100,16 @@ layout: default
     </tr>
   </tbody>
 </table>
+<p class="note">The private part of the sign-in restore key and your user identifier (UUID) are kept by Google Play services on your device, not on our server. They move to a new device only through a backup end-to-end encrypted with your device's screen lock, or a direct device-to-device transfer (Google cannot read them). Our server stores only the public key and key ID.</p>
 </div>
 
 <div class="section">
 <h2>2. Retention and Use Period</h2>
 <ul>
   <li><strong>Registered accounts:</strong> retained until account deletion, then destroyed immediately (for backup copies, see "Backups" below)</li>
-  <li><strong>Guests (no account):</strong> local access is lost when the app is deleted. Server data is automatically deleted 180 days after the last use</li>
+  <li><strong>Guests (no account):</strong> local access is lost when the app is deleted. Server data is automatically deleted 180 days after the last use. For a shared list, use of that list by its members also counts as use.</li>
+  <li><strong>Sign-in restore key:</strong> retained until account deletion. We also try to delete it when you sign out, but keys left behind (for example, after deleting the app or changing devices) are deleted when you delete your account.</li>
+  <li><strong>List sharing:</strong> if the list owner deletes their account, the list and its answers are all deleted and members can no longer see them. If a member deletes their account, their membership record is deleted; the answers they left stay as the list's learning history, but the responder identifier is removed.</li>
   <li><strong>Activity logs:</strong> retained for 30 days, then automatically deleted</li>
   <li><strong>Backups:</strong> for disaster recovery, the entire server database is backed up in encrypted form once a day, and each backup is kept for at most 14 days before being deleted on rotation. Deleted data, including data of deleted accounts, remains in backups for at most 14 days and is then deleted; in the meantime it is not used for any purpose other than disaster recovery.</li>
 </ul>
@@ -108,6 +126,7 @@ layout: default
 <div class="section">
 <h2>4. Provision to Third Parties</h2>
 <p>We do not provide personal information to third parties.</p>
+<p class="note">If you share a list, the people you invite and who join can see the item names, how much is left, and the answer history of that list. Other information, such as email addresses and notification settings, is not visible to each other.</p>
 </div>
 
 <div class="section">
@@ -121,7 +140,7 @@ layout: default
     <tr>
       <td>Supabase Inc.</td>
       <td>Database hosting</td>
-      <td>UUID, email, item names, answer data, device identifiers, device/app info, access records, diagnostic records</td>
+      <td>UUID, email, item names, answer data, list sharing relationships and invitation records, sign-in restore key (public key), device identifiers, device/app info, access records, diagnostic records</td>
       <td>Until account deletion or data deletion</td>
       <td>United States</td>
     </tr>
@@ -184,7 +203,7 @@ layout: default
   <li><strong>Delete in the app:</strong> Settings → "Delete data" or "Delete account" (processed immediately)</li>
   <li><strong>Request by email:</strong> send the email address you signed up with to <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a>; we will process the request after verifying your identity.</li>
 </ul>
-<p class="note">Data deleted: account information (email, identifier), registered items, answer history, notification settings, device identifiers, activity logs. Processing period: within 30 days of receiving the request (in-app deletion is immediate). Copies in encrypted backups are deleted at most 14 days after deletion.</p>
+<p class="note">Data deleted: account information (email, identifier), registered items, answer history, notification settings, device identifiers, activity logs, and, when you delete your account, the sign-in restore key, list sharing relationships and invitation records. Processing period: within 30 days of receiving the request (in-app deletion is immediate). Copies in encrypted backups are deleted at most 14 days after deletion.</p>
 </div>
 
 <div class="section">

@@ -26,8 +26,8 @@ layout: default
 <div class="policy-header">
   <h1>개인정보 처리방침</h1>
   <p>남았니 (Namanni)</p>
-  <p class="date">시행일: 2026년 12월 21일 · 최종 개정: 2026년 11월 30일</p>
-  <p class="note">이 개정본은 2026년 12월 21일부터 적용됩니다. 그 전까지는 <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/index.md">이전 방침(2026년 7월 25일 개정본)</a>이 적용됩니다. 주요 변경: 국외 이전 업체 추가(Anthropic·GitHub), 백업 보관 기간 명시, 접속 기록 항목 명시.</p>
+  <p class="date">시행일: 2026년 12월 12일 · 최종 개정: 2026년 12월 12일</p>
+  <p class="note">이번 개정은 9절의 7일 전 고지 없이 게시일(2026년 12월 12일)부터 바로 시행합니다. 이전 방침: <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/index.md">2026년 7월 25일 개정본</a>(지금까지 적용) · <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/5852959/index.md">2026년 12월 21일 시행 예정이던 개정본</a>(이번 개정에 포함되어 함께 시행). 주요 변경: 로그인 복원 키 항목 추가, 같이 쓰기(목록 공유) 항목과 공개 범위 추가, 국외 이전 업체 추가(Anthropic·GitHub), 백업 보관 기간 명시, 접속 기록 항목 명시.</p>
 </div>
 
 <div class="section">
@@ -58,6 +58,21 @@ layout: default
       <td>계정 복원, 로그인</td>
     </tr>
     <tr>
+      <td>로그인 복원 키 (공개키, 키 ID, 생성·마지막 사용 시각) <span class="note">Android에서 이메일 계정을 연결하면 자동 생성</span></td>
+      <td><span class="badge badge-optional">선택</span> <span class="note">이메일 연결 시</span></td>
+      <td>새 Android 기기로 옮겼을 때 로그인 상태 자동 복원</td>
+    </tr>
+    <tr>
+      <td>같이 쓰기 관계 (목록 소유자·참여자의 사용자 식별자, 참여 시각)와 초대 기록 (초대 링크의 해시값, 만료·사용 시각, 사용한 사람의 식별자)</td>
+      <td><span class="badge badge-optional">선택</span> <span class="note">같이 쓰기를 켤 때</span></td>
+      <td>초대한 사람의 목록을 함께 보고 답하기</td>
+    </tr>
+    <tr>
+      <td>같이 쓰는 목록의 응답자 (응답마다 답한 참여자의 사용자 식별자)</td>
+      <td><span class="badge badge-optional">선택</span> <span class="note">같이 쓰기를 켤 때</span></td>
+      <td>누가 답했는지 구분, 목록 소유자의 데이터 내보내기</td>
+    </tr>
+    <tr>
       <td>앱 사용 데이터 (응답 패턴, 화면 이용 기록)</td>
       <td><span class="badge badge-required">필수</span></td>
       <td>소진 시점 예측, 서비스 개인화</td>
@@ -84,13 +99,16 @@ layout: default
     </tr>
   </tbody>
 </table>
+<p class="note">로그인 복원 키의 비밀키와 사용자 식별자(UUID)는 서버가 아니라 기기의 Google Play 서비스에 보관되며, 새 기기로는 기기의 화면 잠금으로 종단 간 암호화된 백업 또는 기기 간 직접 전송으로만 옮겨집니다(Google도 내용을 볼 수 없습니다). 서버에는 공개키와 키 ID만 저장합니다.</p>
 </div>
 
 <div class="section">
 <h2>2. 보유 및 이용 기간</h2>
 <ul>
   <li><strong>회원:</strong> 탈퇴 시까지 보유 후 즉시 파기 (백업본은 아래 '백업' 참조)</li>
-  <li><strong>비회원 (게스트):</strong> 앱 삭제 시 로컬 접근 불가. 마지막 이용일로부터 180일 후 서버 데이터 자동 삭제 </li>
+  <li><strong>비회원 (게스트):</strong> 앱 삭제 시 로컬 접근 불가. 마지막 이용일로부터 180일 후 서버 데이터 자동 삭제. 같이 쓰는 목록은 참여자가 그 목록을 이용한 것도 마지막 이용으로 봅니다.</li>
+  <li><strong>로그인 복원 키:</strong> 회원 탈퇴 시까지 보유. 로그아웃할 때도 지우려고 시도하지만, 앱 삭제·기기 교체 등으로 남은 키는 탈퇴 시 함께 삭제됩니다.</li>
+  <li><strong>같이 쓰기:</strong> 목록 소유자가 탈퇴하면 그 목록과 응답이 모두 삭제되어 참여자도 더 볼 수 없습니다. 참여자가 탈퇴하면 참여 기록은 삭제되고, 그 사람이 남긴 응답은 목록의 학습 이력으로 남되 응답자 식별자는 지워집니다.</li>
   <li><strong>활동 로그:</strong> 30일 보관 후 자동 삭제</li>
   <li><strong>백업:</strong> 장애 복구를 위해 서버 데이터베이스 전체를 하루 1회 암호화해 백업하며, 백업본은 최대 14일 보관 후 순환 삭제됩니다. 탈퇴·삭제된 데이터도 백업본에는 최대 14일 남은 뒤 삭제되며, 그동안 장애 복구 외의 목적으로 이용하지 않습니다.</li>
 </ul>
@@ -107,6 +125,7 @@ layout: default
 <div class="section">
 <h2>4. 제3자 제공</h2>
 <p>제3자에게 개인정보를 제공하지 않습니다.</p>
+<p class="note">같이 쓰기를 켜면, 직접 초대해 참여한 사람에게 같은 목록의 생필품 이름과 남은 정도·응답 기록이 보입니다. 이메일·알림 설정 등 그 밖의 정보는 서로 보이지 않습니다.</p>
 </div>
 
 <div class="section">
@@ -120,7 +139,7 @@ layout: default
     <tr>
       <td>Supabase Inc.</td>
       <td>데이터베이스 호스팅</td>
-      <td>UUID, 이메일, 생필품 이름, 응답 데이터, 기기 식별자, 기기·앱 정보, 접속 기록, 진단 기록</td>
+      <td>UUID, 이메일, 생필품 이름, 응답 데이터, 같이 쓰기 관계·초대 기록, 로그인 복원 키(공개키), 기기 식별자, 기기·앱 정보, 접속 기록, 진단 기록</td>
       <td>회원 탈퇴 또는 데이터 삭제 시까지</td>
       <td>미국</td>
     </tr>
@@ -183,7 +202,7 @@ layout: default
   <li><strong>앱에서 직접 삭제:</strong> 앱 설정 → "데이터 삭제" 또는 "회원 탈퇴" (즉시 처리)</li>
   <li><strong>이메일로 요청:</strong> <a href="mailto:namanni.legal@gmail.com">namanni.legal@gmail.com</a>으로 가입 시 사용한 이메일 주소를 알려주시면 본인 확인 후 처리합니다.</li>
 </ul>
-<p class="note">삭제되는 데이터: 계정 정보(이메일·식별자), 등록한 생필품, 응답 기록, 알림 설정, 기기 식별자, 활동 로그. 처리 기간: 요청 접수 후 30일 이내(앱 내 삭제는 즉시). 암호화 백업본에서는 삭제 후 최대 14일 뒤 함께 삭제됩니다.</p>
+<p class="note">삭제되는 데이터: 계정 정보(이메일·식별자), 등록한 생필품, 응답 기록, 알림 설정, 기기 식별자, 활동 로그, 그리고 회원 탈퇴 시 로그인 복원 키·같이 쓰기 관계·초대 기록. 처리 기간: 요청 접수 후 30일 이내(앱 내 삭제는 즉시). 암호화 백업본에서는 삭제 후 최대 14일 뒤 함께 삭제됩니다.</p>
 </div>
 
 <div class="section">
