@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 가구 공유 초대 착지 — 앱이 있으면 OS가 앱을 열어 이 페이지는 안 보인다(앱 링크 확인 파일 web-wellknown/).
+     카피는 여기서 짓지 않는다: build.py가 namanni/lib/l10n/app_<code>.arb(householdJoinTitle·householdJoinBody·householdJoinWebInstall)에서 채운다.
+     초대 토큰은 주소의 # 뒤에 있다 — 이 페이지는 그것을 읽지도 보내지도 않는다. -->
+<meta name="robots" content="noindex">
+<title>같이 쓰기 초대를 받았어요</title>
+<link rel="icon" href="../assets/icon-128.png">
+<style>
+:root{--ink:#1D1D1F;--sub:#6E6E73;--soft:#F2F2F7;--font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+main{max-width:30em;margin:0 auto;padding:56px 24px 40px}
+img{width:72px;height:72px;border-radius:18px;display:block;margin:0 0 28px}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}
+p{color:var(--sub);font-size:17px;margin:0 0 12px}
+p.next{color:var(--ink);font-weight:600;margin:24px 0 20px}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.stores a{display:inline-block;padding:13px 20px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.stores a.alt{background:var(--soft);color:var(--ink)}
+.stores a:focus-visible{outline:3px solid var(--sub);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <img src="../assets/icon-128.png" alt="" width="72" height="72">
+  <h1 id="t">같이 쓰기 초대를 받았어요</h1>
+  <p id="b">초대한 분의 생필품 목록을 같이 보고, 남았니 질문도 같이 받아요. 누가 답해도 한 번이면 돼요.</p>
+  <p class="next" id="i">남았니를 설치한 다음, 받은 링크를 한 번 더 눌러 주세요.</p>
+  <div class="stores">
+    <a href="https://apps.apple.com/kr/app/%EB%82%A8%EC%95%98%EB%8B%88-%EC%83%9D%ED%95%84%ED%92%88-%EB%96%A8%EC%96%B4%EC%A7%80%EA%B8%B0-%EC%A0%84-%EC%95%8C%EB%A6%BC/id6758112826" rel="noopener">App Store</a>
+    <a class="alt" href="https://play.google.com/store/apps/details?id=com.namanni.app&hl=ko" rel="noopener">Google Play</a>
+  </div>
+</main>
+<script>
+// 기기 언어로 바꿔 끼운다(없으면 ko 그대로). 9로케일 값은 빌드 때 ARB에서 들어온다.
+(function () {
+  var copy = {"ar": {"body": "سترى قائمة المستلزمات نفسها وتصلك الأسئلة نفسها. تكفي إجابة واحدة من أي شخص.", "dir": "rtl", "install": "ثبّت 남았니، ثم اضغط على الرابط الذي وصلك مرة أخرى.", "lang": "ar", "title": "دعوة لمشاركة قائمة"}, "en": {"body": "You'll see the same essentials list and get the same check-ins. One answer from anyone is enough.", "dir": "ltr", "install": "Install 남았니, then tap the link you received once more.", "lang": "en", "title": "You're invited to share a list"}, "es": {"body": "Verás la misma lista de básicos y recibirás las mismas preguntas. Basta con que responda una persona.", "dir": "ltr", "install": "Instala 남았니 y luego toca otra vez el enlace que recibiste.", "lang": "es", "title": "Invitación para compartir una lista"}, "fr": {"body": "Vous verrez la même liste de produits du quotidien et recevrez les mêmes questions. Une seule réponse suffit, peu importe qui répond.", "dir": "ltr", "install": "Installez 남았니, puis touchez à nouveau le lien reçu.", "lang": "fr", "title": "Invitation à partager une liste"}, "ja": {"body": "招待した人の日用品リストを一緒に見て、確認の通知も一緒に受け取ります。誰か一人が一度答えればそれで済みます。", "dir": "ltr", "install": "남았니をインストールしてから、届いたリンクをもう一度タップしてください。", "lang": "ja", "title": "リストの共有に招待されました"}, "ko": {"body": "초대한 분의 생필품 목록을 같이 보고, 남았니 질문도 같이 받아요. 누가 답해도 한 번이면 돼요.", "dir": "ltr", "install": "남았니를 설치한 다음, 받은 링크를 한 번 더 눌러 주세요.", "lang": "ko", "title": "같이 쓰기 초대를 받았어요"}, "th": {"body": "จะเห็นรายการของใช้เดียวกันกับคนที่เชิญ และได้รับคำถามเดียวกัน ใครตอบคนเดียวก็พอ", "dir": "ltr", "install": "ติดตั้ง 남았니 แล้วแตะลิงก์ที่ได้รับอีกครั้ง", "lang": "th", "title": "ได้รับคำเชิญให้ใช้รายการร่วมกัน"}, "vi": {"body": "Bạn sẽ xem cùng danh sách đồ dùng với người mời và cùng nhận câu hỏi. Chỉ cần một người trả lời là đủ.", "dir": "ltr", "install": "Cài 남았니, rồi chạm lại vào liên kết bạn đã nhận.", "lang": "vi", "title": "Bạn được mời dùng chung danh sách"}, "zh": {"body": "你会和邀请人看同一份日用品清单，也会一起收到询问。任何一人回答一次就够了。", "dir": "ltr", "install": "请先安装 남았니,然后再点一次收到的链接。", "lang": "zh", "title": "你收到了共用清单的邀请"}};
+  var langs = navigator.languages || [navigator.language || ''];
+  for (var k = 0; k < langs.length; k++) {
+    var c = copy[String(langs[k]).toLowerCase().split('-')[0]];
+    if (!c) continue;
+    var h = document.documentElement;
+    h.lang = c.lang;
+    h.dir = c.dir;
+    document.title = c.title;
+    document.getElementById('t').textContent = c.title;
+    document.getElementById('b').textContent = c.body;
+    document.getElementById('i').textContent = c.install;
+    return;
+  }
+})();
+</script>
+</body>
+</html>
