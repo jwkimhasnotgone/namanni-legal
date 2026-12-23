@@ -48,19 +48,22 @@ header{display:flex;align-items:center;gap:10px;max-width:960px;margin:0 auto;pa
 header img{width:36px;height:36px;border-radius:9px}
 header b{font-size:20px;letter-spacing:-.02em}
 .hero{display:grid;gap:28px;align-items:center;padding:12px 0 40px}
-@media (min-width:820px){.hero{grid-template-columns:1fr 400px}}
+@media (min-width:820px){.hero{grid-template-columns:1fr 480px}}
 h1{font-size:clamp(28px,6vw,44px);line-height:1.25;letter-spacing:-.03em;margin:0 0 14px}
 .lead{color:var(--sub);font-size:18px;margin:0 0 24px}
 .stores{display:flex;flex-wrap:wrap;gap:10px}
 .stores a{display:inline-block;padding:13px 20px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
 .stores a.alt{background:var(--soft);color:var(--ink)}
-figure{margin:0}
-.stage{position:relative;aspect-ratio:4/5;width:100%;max-width:400px;margin:0 auto;border-radius:28px;background:var(--soft);overflow:hidden}
-.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage canvas{opacity:0;transition:opacity .4s}
-[data-stage="3d"] .stage canvas{opacity:1}
-[data-stage="3d"] .stage img{visibility:hidden;transition:visibility 0s .4s}
-figcaption{text-align:center;color:var(--sub);font-size:15px;min-height:60px;padding:12px 8px 0}
+.stage{position:relative;aspect-ratio:16/9;border-radius:20px;background:#1F3F7D;overflow:hidden}
+.stage>*,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+/* 유튜브 플레이어는 가로·세로 200px 이상이어야 한다(유튜브 규정) — 폰에서는 화면 끝까지 넓힌다 */
+@media (max-width:480px){.stage{margin-inline:-20px;aspect-ratio:auto;height:max(200px,56.25vw);border-radius:0}.stage img{object-fit:cover}}
+.stage a:focus-visible{outline:4px solid #fff;outline-offset:-8px;border-radius:20px}
+/* 재생 표시는 그림 속 폰의 빈 화면 위 — 자막과 답 버튼을 가리지 않는다(그림은 아랍어도 폰이 오른쪽이라 자리도 left로 고정) */
+.play{position:absolute;left:74%;top:74%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
+.play svg{width:26px;height:26px;margin-left:4px;fill:var(--ink)}
+.stage a:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+@media (prefers-reduced-motion:reduce){.play{transition:none}}
 section{padding:36px 0;border-top:1px solid var(--line)}
 h2{font-size:24px;letter-spacing:-.02em;margin:0 0 18px}
 ul.points{list-style:none;padding:0;margin:0;display:grid;gap:22px;max-width:34em}
@@ -94,13 +97,12 @@ footer a{color:var(--sub)}
         <a class="alt" href="https://play.google.com/store/apps/details?id=com.namanni.app&amp;hl=es-419" rel="noopener">Descargar en Google Play</a>
       </div>
     </div>
-    <figure>
-      <div class="stage">
-        <img src="../assets/poster-es.jpg" width="800" height="1000" alt="«Papel higiénico, ¿aún queda?» Mucho · Algo · Poco · Nada" fetchpriority="high">
-        <canvas id="stage-canvas" aria-hidden="true"></canvas>
-      </div>
-      <figcaption id="stage-caption" data-i="1">Mantener presionada la notificación, un botón y listo. Sin abrir la app.</figcaption>
-    </figure>
+    <div class="stage">
+      <a id="video" href="https://www.youtube.com/watch?v=_JlMybVn3ig" data-embed="https://www.youtube-nocookie.com/embed/_JlMybVn3ig?autoplay=1&amp;playsinline=1&amp;rel=0&amp;hl=es-419" aria-label="Reproducir video">
+        <img src="../assets/poster-es.jpg" width="1200" height="675" alt="«Papel higiénico, ¿aún queda?» Mucho · Algo · Poco · Nada" fetchpriority="high">
+        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg></span>
+      </a>
+    </div>
   </div>
 
   <section>
@@ -147,7 +149,20 @@ footer a{color:var(--sub)}
   </nav>
 </main>
 <footer><a href="https://jwkimhasnotgone.github.io/namanni-legal/en/">Política de privacidad</a></footer>
-<script type="application/json" id="scene-copy">{"appName": "남았니", "askActions": ["Mucho", "Algo", "Poco", "Nada"], "askTitle": "Papel higiénico, ¿aún queda?", "captions": ["Namanni pregunta de vez en cuando; basta con responder por sensación.", "Mantener presionada la notificación, un botón y listo. Sin abrir la app.", "«¿Ya lo repusiste?» cuando toca"], "careActions": ["¡Listo!", "Aún no", "Ver dónde"], "careTitle": "Papel higiénico, ¿ya lo repusiste?", "dir": "ltr", "font": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,system-ui,sans-serif", "lang": "es", "pushBody": "Mantén presionado para responder"}</script>
-<script type="module" src="../main.js" fetchpriority="low"></script>
+<script>
+/* 누르기 전에는 유튜브에 접속하지 않는다 — 누르면 그 자리에 플레이어를 넣는다. 스크립트가 없거나 새 탭으로 열면 유튜브로 가는 링크다. */
+document.getElementById('video').addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const link = e.currentTarget, player = document.createElement('iframe');
+  player.title = document.title;
+  player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  player.referrerPolicy = 'strict-origin-when-cross-origin'; /* Referer가 없으면 유튜브가 재생을 막는다(오류 153) */
+  player.src = link.dataset.embed;
+  link.replaceWith(player);
+  player.scrollIntoView({ block: 'nearest' }); /* 자동 재생은 플레이어가 반 넘게 보일 때만(유튜브 규정) */
+  player.focus();
+});
+</script>
 </body>
 </html>
