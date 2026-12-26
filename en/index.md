@@ -26,8 +26,8 @@ layout: default
 <div class="policy-header">
   <h1>Privacy Policy</h1>
   <p>남았니 (Namanni)</p>
-  <p class="date">Effective: December 12, 2026 · Last revised: December 12, 2026</p>
-  <p class="note">This revision takes effect immediately on its publication date (December 12, 2026), without the 7-day advance notice described in Section 9. Previous versions: <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/en/index.md">revised August 18, 2026</a> (applied until now) · <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/5852959/en/index.md">the revision scheduled for December 21, 2026</a> (included in and taking effect with this revision). Main changes: added the sign-in restore key, added list sharing (Share a list) and who can see shared data, added processors for cross-border transfer (Anthropic, GitHub), stated the backup retention period, listed access records.</p>
+  <p class="date">Effective: January 5, 2027 · Last revised: December 26, 2026</p>
+  <p class="note">This revision takes effect on January 5, 2027. Until then, the <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/72ed4db/en/index.md">version revised December 12, 2026</a> applies. Main changes: added "statistics to improve the service" to the purposes of app usage data (the items collected stay the same), and clarified when we announce changes to this policy (Section 9).</p>
   <p class="note"><a href="../">한국어 (Korean original)</a> — in case of any discrepancy, the Korean version prevails.</p>
 </div>
 
@@ -76,7 +76,7 @@ layout: default
     <tr>
       <td>App usage data (answer patterns, screen usage records)</td>
       <td><span class="badge badge-required">Required</span></td>
-      <td>Predicting when items run out, personalizing the service</td>
+      <td>Predicting when items run out, personalizing the service, statistics to improve the service</td>
     </tr>
     <tr>
       <td>Notification settings (notification time slots, quiet hours)</td>
@@ -216,5 +216,5 @@ layout: default
 
 <div class="section">
 <h2>9. Changes to This Policy</h2>
-<p>This policy applies from its effective date. If the policy changes due to laws or service changes, we will announce the changes in the app at least 7 days before they take effect.</p>
+<p>This policy applies from its effective date. If the policy changes due to laws or service changes, we will, as a rule, announce the changes in the app at least 7 days before they take effect. Changes urgently needed for the service may take effect on the day they are published; in that case we will state the reason.</p>
 </div>

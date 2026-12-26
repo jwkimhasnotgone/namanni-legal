@@ -26,8 +26,8 @@ layout: default
 <div class="policy-header">
   <h1>개인정보 처리방침</h1>
   <p>남았니 (Namanni)</p>
-  <p class="date">시행일: 2026년 12월 12일 · 최종 개정: 2026년 12월 12일</p>
-  <p class="note">이번 개정은 9절의 7일 전 고지 없이 게시일(2026년 12월 12일)부터 바로 시행합니다. 이전 방침: <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/88f2762/index.md">2026년 7월 25일 개정본</a>(지금까지 적용) · <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/5852959/index.md">2026년 12월 21일 시행 예정이던 개정본</a>(이번 개정에 포함되어 함께 시행). 주요 변경: 로그인 복원 키 항목 추가, 같이 쓰기(목록 공유) 항목과 공개 범위 추가, 국외 이전 업체 추가(Anthropic·GitHub), 백업 보관 기간 명시, 접속 기록 항목 명시.</p>
+  <p class="date">시행일: 2027년 1월 5일 · 최종 개정: 2026년 12월 26일</p>
+  <p class="note">이 개정은 2027년 1월 5일부터 시행하며, 그 전까지는 <a href="https://github.com/jwkimhasnotgone/namanni-legal/blob/72ed4db/index.md">2026년 12월 12일 개정본</a>이 적용됩니다. 주요 변경: 앱 사용 데이터의 수집 목적에 '서비스 개선을 위한 통계' 추가(수집 항목은 그대로), 처리방침 변경을 알리는 시기(9절) 정비.</p>
 </div>
 
 <div class="section">
@@ -75,7 +75,7 @@ layout: default
     <tr>
       <td>앱 사용 데이터 (응답 패턴, 화면 이용 기록)</td>
       <td><span class="badge badge-required">필수</span></td>
-      <td>소진 시점 예측, 서비스 개인화</td>
+      <td>소진 시점 예측, 서비스 개인화, 서비스 개선을 위한 통계</td>
     </tr>
     <tr>
       <td>알림 설정 (알림 시간대, 방해금지 시간)</td>
@@ -215,5 +215,5 @@ layout: default
 
 <div class="section">
 <h2>9. 개인정보 처리방침 변경</h2>
-<p>이 방침은 시행일로부터 적용됩니다. 법령이나 서비스 변경에 따라 내용이 수정될 경우, 변경 사항을 앱 내 공지를 통해 시행 7일 전에 고지합니다.</p>
+<p>이 방침은 시행일로부터 적용됩니다. 법령이나 서비스 변경에 따라 내용이 수정될 경우, 변경 사항을 원칙적으로 시행 7일 전에 앱 내 공지로 알립니다. 서비스에 급히 필요한 변경은 게시일부터 시행할 수 있으며, 이 경우 그 이유를 함께 적습니다.</p>
 </div>
